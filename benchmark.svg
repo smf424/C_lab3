@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="580" viewBox="0 0 930 580" role="img" aria-labelledby="title description">
+  <title id="title">Время сортировки очереди</title>
+  <desc id="description">Прямой выбор и сортировка Хоара на шести наборах от 100 до 20 000 чисел. Обе шкалы логарифмические.</desc>
+  <rect width="930" height="580" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#182739" font-size="14">
+    <text x="36" y="43" font-size="27" font-weight="bold">Время сортировки очереди</text>
+    <text x="36" y="73" font-size="15" fill="#46566a">Один замер на набор · логарифмические шкалы</text>
+    <path d="M577 73h22" stroke="#a34113" stroke-width="2.5"/>
+    <text x="608" y="78">Прямой выбор</text>
+    <path d="M751 73h22" stroke="#175c9e" stroke-width="2.5"/>
+    <text x="782" y="78">Хоар</text>
+  <path d="M110 495H885" stroke="#dce3eb"/>
+  <text x="96" y="500" text-anchor="end">0,001</text>
+  <path d="M110 433.33H885" stroke="#dce3eb"/>
+  <text x="96" y="438.33" text-anchor="end">0,01</text>
+  <path d="M110 371.67H885" stroke="#dce3eb"/>
+  <text x="96" y="376.67" text-anchor="end">0,1</text>
+  <path d="M110 310H885" stroke="#dce3eb"/>
+  <text x="96" y="315" text-anchor="end">1</text>
+  <path d="M110 248.33H885" stroke="#dce3eb"/>
+  <text x="96" y="253.33" text-anchor="end">10</text>
+  <path d="M110 186.67H885" stroke="#dce3eb"/>
+  <text x="96" y="191.67" text-anchor="end">100</text>
+  <path d="M110 125H885" stroke="#dce3eb"/>
+  <text x="96" y="130" text-anchor="end">1000</text>
+  <path d="M110 125V501" stroke="#dce3eb"/>
+  <text x="110" y="521" text-anchor="middle">100</text>
+  <path d="M442.46 125V501" stroke="#dce3eb"/>
+  <text x="442.46" y="521" text-anchor="middle">1 000</text>
+  <path d="M542.54 125V501" stroke="#dce3eb"/>
+  <text x="542.54" y="521" text-anchor="middle">2 000</text>
+  <path d="M674.84 125V501" stroke="#dce3eb"/>
+  <text x="674.84" y="521" text-anchor="middle">5 000</text>
+  <path d="M774.92 125V501" stroke="#dce3eb"/>
+  <text x="774.92" y="521" text-anchor="middle">10 000</text>
+  <path d="M875 125V501" stroke="#dce3eb"/>
+  <text x="875" y="521" text-anchor="middle">20 000</text>
+    <path d="M110 125V495H885" fill="none" stroke="#74869c"/>
+  <polyline points="110,413.46 442.46,305.18 542.54,267.92 674.84,218.85 774.92,183.38 875,145.02" fill="none" stroke="#a34113" stroke-width="2.5"/>
+  <circle cx="110" cy="413.46" r="4.5" fill="#a34113"><title>Прямой выбор: 100 элементов, 0,021000 мс</title></circle>
+  <circle cx="442.46" cy="305.18" r="4.5" fill="#a34113"><title>Прямой выбор: 1000 элементов, 1,197000 мс</title></circle>
+  <circle cx="542.54" cy="267.92" r="4.5" fill="#a34113"><title>Прямой выбор: 2000 элементов, 4,813000 мс</title></circle>
+  <circle cx="674.84" cy="218.85" r="4.5" fill="#a34113"><title>Прямой выбор: 5000 элементов, 30,063000 мс</title></circle>
+  <circle cx="774.92" cy="183.38" r="4.5" fill="#a34113"><title>Прямой выбор: 10000 элементов, 113,053000 мс</title></circle>
+  <circle cx="875" cy="145.02" r="4.5" fill="#a34113"><title>Прямой выбор: 20000 элементов, 473,556000 мс</title></circle>
+  <polyline points="110,422.47 442.46,360.45 542.54,339.85 674.84,308.54 774.92,292.77 875,272.26" fill="none" stroke="#175c9e" stroke-width="2.5"/>
+  <circle cx="110" cy="422.47" r="4.5" fill="#175c9e"><title>Хоар: 100 элементов, 0,015000 мс</title></circle>
+  <circle cx="442.46" cy="360.45" r="4.5" fill="#175c9e"><title>Хоар: 1000 элементов, 0,152000 мс</title></circle>
+  <circle cx="542.54" cy="339.85" r="4.5" fill="#175c9e"><title>Хоар: 2000 элементов, 0,328000 мс</title></circle>
+  <circle cx="674.84" cy="308.54" r="4.5" fill="#175c9e"><title>Хоар: 5000 элементов, 1,056000 мс</title></circle>
+  <circle cx="774.92" cy="292.77" r="4.5" fill="#175c9e"><title>Хоар: 10000 элементов, 1,903000 мс</title></circle>
+  <circle cx="875" cy="272.26" r="4.5" fill="#175c9e"><title>Хоар: 20000 элементов, 4,093000 мс</title></circle>
+    <text x="495" y="556" text-anchor="middle" font-size="16">Количество чисел</text>
+    <text transform="translate(35 310) rotate(-90)" text-anchor="middle" font-size="16">Время процессора, мс</text>
+  </g>
+</svg>
