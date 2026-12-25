@@ -1,5 +1,3 @@
-#define _POSIX_C_SOURCE 200809L
-
 #include <ctype.h>
 #include <limits.h>
 #include <stdlib.h>
@@ -7,7 +5,23 @@
 #include "series.h"
 #include "sort.h"
 
+void discard_series(Queue *queue) {
+    while (queue_pop(queue, NULL) == 0) {
+    }
+}
+
+int move_series(Queue *from, Queue *to) {
+    int value;
+    while (queue_pop(from, &value) == 0) {
+        if (queue_push(to, value) != 0) {
+            return SERIES_NO_MEMORY;
+        }
+    }
+    return SERIES_OK;
+}
+
 int parse_series(const char *line, Queue *queue) {
+    int has_values = 0;
     while (*line != '\0') {
         if (isspace((unsigned char)*line)) {
             line++;
@@ -42,61 +56,100 @@ int parse_series(const char *line, Queue *queue) {
         if (queue_push(queue, value) != 0) {
             return SERIES_NO_MEMORY;
         }
+        has_values = 1;
     }
 
-    if (queue->head == NULL) {
+    if (!has_values) {
         return SERIES_INVALID;
     }
     return SERIES_OK;
 }
 
 int read_series(FILE *input, Queue *queue) {
-    char *line = NULL;
-    size_t capacity = 0;
-    ssize_t length = getline(&line, &capacity, input);
-    if (length < 0) {
-        free(line);
-        if (feof(input) && !ferror(input)) {
-            return SERIES_END;
+    int ch = fgetc(input);
+    if (ch == EOF) {
+        return ferror(input) ? SERIES_READ_ERROR : SERIES_END;
+    }
+
+    unsigned int capacity = 128;
+    unsigned int length = 0;
+    char *line = malloc(capacity);
+    if (line == NULL) {
+        return SERIES_NO_MEMORY;
+    }
+
+    while (ch != '\n' && ch != EOF) {
+        // Оставляем место для завершающего нулевого символа.
+        if (length == capacity - 1) {
+            if (capacity > UINT_MAX / 2) {
+                free(line);
+                return SERIES_NO_MEMORY;
+            }
+            capacity *= 2;
+            char *larger_line = realloc(line, capacity);
+            if (larger_line == NULL) {
+                free(line);
+                return SERIES_NO_MEMORY;
+            }
+            line = larger_line;
         }
+        line[length++] = (char)ch;
+        ch = fgetc(input);
+    }
+
+    if (ch == EOF && ferror(input)) {
+        free(line);
         return SERIES_READ_ERROR;
     }
+    line[length] = '\0';
+
     Queue new_queue = {0};
     int status = parse_series(line, &new_queue);
     free(line);
 
-    if (status != SERIES_OK) {
-        queue_clear(&new_queue);
-        return status;
+    if (status == SERIES_OK) {
+        discard_series(queue);
+        status = move_series(&new_queue, queue);
+        if (status != SERIES_OK) {
+            discard_series(queue);
+        }
     }
-
-    queue_clear(queue);
-    *queue = new_queue;
-    return SERIES_OK;
+    discard_series(&new_queue);
+    return status;
 }
 
-int write_series(FILE *output, const Queue *queue) {
-    for (const QueueNode *node = queue->head; node != NULL; node = node->next) {
-        if (fprintf(output, "%d", node->value) < 0) {
-            return SERIES_WRITE_ERROR;
+int write_series(FILE *output, Queue *queue) {
+    Queue buffer = {0};
+    int value;
+    int first = 1;
+    int status = SERIES_OK;
+    while (queue_pop(queue, &value) == 0) {
+        if (queue_push(&buffer, value) != 0) {
+            discard_series(&buffer);
+            discard_series(queue);
+            return SERIES_NO_MEMORY;
         }
-        if (node->next != NULL && fputc(' ', output) == EOF) {
-            return SERIES_WRITE_ERROR;
+        if (status == SERIES_OK && fprintf(output, "%s%d", first ? "" : " ", value) < 0) {
+            status = SERIES_WRITE_ERROR;
         }
+        first = 0;
     }
 
-    if (fputc('\n', output) == EOF) {
-        return SERIES_WRITE_ERROR;
+    if (first) {
+        return SERIES_INVALID;
     }
-    return SERIES_OK;
+    if (move_series(&buffer, queue) != SERIES_OK) {
+        discard_series(&buffer);
+        discard_series(queue);
+        return SERIES_NO_MEMORY;
+    }
+    if (status == SERIES_OK && fputc('\n', output) == EOF) {
+        status = SERIES_WRITE_ERROR;
+    }
+    return status;
 }
 
 int save_result(Queue *queue) {
-    if (queue->head == NULL) {
-        return SERIES_INVALID;
-    }
-
-    // Заменяем старый результат только после успешной записи обеих строк.
     const char *temporary = "result_temp.txt";
     FILE *output = fopen(temporary, "wx");
     if (output == NULL) {
@@ -105,8 +158,11 @@ int save_result(Queue *queue) {
 
     int status = write_series(output, queue);
     if (status == SERIES_OK) {
-        selection_sort(queue);
-        status = write_series(output, queue);
+        if (selection_sort(queue) != 0) {
+            status = SERIES_NO_MEMORY;
+        } else {
+            status = write_series(output, queue);
+        }
     }
     if (fclose(output) == EOF) {
         status = SERIES_WRITE_ERROR;
@@ -142,15 +198,20 @@ int load_result(const char *filename, Queue *original, Queue *sorted) {
     if (status == SERIES_END) {
         status = SERIES_INVALID;
     }
-    if (status != SERIES_OK) {
-        queue_clear(&new_original);
-        queue_clear(&new_sorted);
-        return status;
+    if (status == SERIES_OK) {
+        discard_series(original);
+        discard_series(sorted);
+        status = move_series(&new_original, original);
+        if (status == SERIES_OK) {
+            status = move_series(&new_sorted, sorted);
+        }
+        if (status != SERIES_OK) {
+            discard_series(original);
+            discard_series(sorted);
+        }
     }
 
-    queue_clear(original);
-    queue_clear(sorted);
-    *original = new_original;
-    *sorted = new_sorted;
-    return SERIES_OK;
+    discard_series(&new_original);
+    discard_series(&new_sorted);
+    return status;
 }

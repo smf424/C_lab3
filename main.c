@@ -3,7 +3,7 @@
 
 #include "series.h"
 
-void print_series(const char *label, const Queue *queue) {
+void print_series(const char *label, Queue *queue) {
     printf("%s", label);
     write_series(stdout, queue);
 }
@@ -20,8 +20,8 @@ int show_saved_result(const char *filename) {
     print_series("Исходный ряд: ", &original);
     print_series("Отсортированный ряд: ", &sorted);
 
-    queue_clear(&original);
-    queue_clear(&sorted);
+    discard_series(&original);
+    discard_series(&sorted);
     return SERIES_OK;
 }
 
@@ -47,12 +47,12 @@ int run_interactive(void) {
         status = save_result(&queue);
         if (status != SERIES_OK) {
             printf("Не удалось сохранить результат (код %d).\n", status);
-            queue_clear(&queue);
+            discard_series(&queue);
             return status;
         }
 
         print_series("Отсортированный ряд: ", &queue);
-        queue_clear(&queue);
+        discard_series(&queue);
         printf("Результат сохранён в result.txt.\nПовторить? [Y/N]: ");
 
         char answer;

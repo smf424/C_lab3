@@ -2,6 +2,11 @@
 
 #include "queue.h"
 
+typedef struct QueueNode {
+    int value;
+    struct QueueNode *next;
+} QueueNode;
+
 int queue_push(Queue *queue, int value) {
     QueueNode *node = malloc(sizeof(QueueNode));
     if (node == NULL) {
@@ -40,8 +45,3 @@ int queue_pop(Queue *queue, int *value) {
     return 0;
 }
 
-void queue_clear(Queue *queue) {
-    while (queue->head != NULL) {
-        queue_pop(queue, NULL);
-    }
-}

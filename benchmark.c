@@ -20,23 +20,23 @@ int measure_file(const char *filename, double *selection_ms, double *hoare_ms) {
     fclose(input);
 
     if (first_status != SERIES_OK || second_status != SERIES_OK) {
-        queue_clear(&selection);
-        queue_clear(&hoare);
+        discard_series(&selection);
+        discard_series(&hoare);
         return 1;
     }
 
     clock_t start = clock();
-    selection_sort(&selection);
+    int selection_status = selection_sort(&selection);
     clock_t middle = clock();
     int status = hoare_sort(&hoare);
     clock_t finish = clock();
 
-    queue_clear(&selection);
-    queue_clear(&hoare);
+    discard_series(&selection);
+    discard_series(&hoare);
 
     *selection_ms = (middle - start) * 1000.0 / CLOCKS_PER_SEC;
     *hoare_ms = (finish - middle) * 1000.0 / CLOCKS_PER_SEC;
-    return status;
+    return selection_status != 0 || status != 0;
 }
 
 int main(void) {

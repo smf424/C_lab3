@@ -10,5 +10,5 @@ series.o: series.c series.h queue.h sort.h
 queue.o: queue.c queue.h
 	gcc -std=c17 -c queue.c -o queue.o
 
-sort.o: sort.c sort.h queue.h
+sort.o: sort.c sort.h series.h queue.h
 	gcc -std=c17 -c sort.c -o sort.o
