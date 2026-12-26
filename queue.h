@@ -8,6 +8,7 @@ typedef struct {
     struct QueueNode *tail;
 } Queue;
 
+// Вернёт 1, если не удалось выделить память.
 int queue_push(Queue *queue, int value);
 
 // Вернёт 1, если очередь пуста. NULL вместо value позволяет не сохранять число.

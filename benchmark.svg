@@ -1,54 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="930" height="580" viewBox="0 0 930 580" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="606" viewBox="0 0 1380 606" role="img" aria-labelledby="title description">
   <title id="title">Время сортировки очереди</title>
-  <desc id="description">Прямой выбор и сортировка Хоара на шести наборах от 100 до 20 000 чисел. Обе шкалы логарифмические.</desc>
-  <rect width="930" height="580" fill="#ffffff"/>
-  <g font-family="DejaVu Sans, sans-serif" fill="#182739" font-size="14">
-    <text x="36" y="43" font-size="27" font-weight="bold">Время сортировки очереди</text>
-    <text x="36" y="73" font-size="15" fill="#46566a">Один замер на набор · логарифмические шкалы</text>
-    <path d="M577 73h22" stroke="#a34113" stroke-width="2.5"/>
-    <text x="608" y="78">Прямой выбор</text>
-    <path d="M751 73h22" stroke="#175c9e" stroke-width="2.5"/>
-    <text x="782" y="78">Хоар</text>
-  <path d="M110 495H885" stroke="#dce3eb"/>
-  <text x="96" y="500" text-anchor="end">0,1</text>
-  <path d="M110 421H885" stroke="#dce3eb"/>
-  <text x="96" y="426" text-anchor="end">1</text>
-  <path d="M110 347H885" stroke="#dce3eb"/>
-  <text x="96" y="352" text-anchor="end">10</text>
-  <path d="M110 273H885" stroke="#dce3eb"/>
-  <text x="96" y="278" text-anchor="end">100</text>
-  <path d="M110 199H885" stroke="#dce3eb"/>
-  <text x="96" y="204" text-anchor="end">1000</text>
-  <path d="M110 125H885" stroke="#dce3eb"/>
-  <text x="96" y="130" text-anchor="end">10000</text>
-  <path d="M110 125V501" stroke="#dce3eb"/>
-  <text x="110" y="521" text-anchor="middle">100</text>
-  <path d="M442.46 125V501" stroke="#dce3eb"/>
-  <text x="442.46" y="521" text-anchor="middle">1 000</text>
-  <path d="M542.54 125V501" stroke="#dce3eb"/>
-  <text x="542.54" y="521" text-anchor="middle">2 000</text>
-  <path d="M674.84 125V501" stroke="#dce3eb"/>
-  <text x="674.84" y="521" text-anchor="middle">5 000</text>
-  <path d="M774.92 125V501" stroke="#dce3eb"/>
-  <text x="774.92" y="521" text-anchor="middle">10 000</text>
-  <path d="M875 125V501" stroke="#dce3eb"/>
-  <text x="875" y="521" text-anchor="middle">20 000</text>
-    <path d="M110 125V495H885" fill="none" stroke="#74869c"/>
-  <polyline points="110,472.88 442.46,325.12 542.54,278.28 674.84,220.83 774.92,176.13 875,148.9" fill="none" stroke="#a34113" stroke-width="2.5"/>
-  <circle cx="110" cy="472.88" r="4.5" fill="#a34113"><title>Прямой выбор: 100 элементов, 0,199000 мс</title></circle>
-  <circle cx="442.46" cy="325.12" r="4.5" fill="#a34113"><title>Прямой выбор: 1000 элементов, 19,757000 мс</title></circle>
-  <circle cx="542.54" cy="278.28" r="4.5" fill="#a34113"><title>Прямой выбор: 2000 элементов, 84,853000 мс</title></circle>
-  <circle cx="674.84" cy="220.83" r="4.5" fill="#a34113"><title>Прямой выбор: 5000 элементов, 506,967000 мс</title></circle>
-  <circle cx="774.92" cy="176.13" r="4.5" fill="#a34113"><title>Прямой выбор: 10000 элементов, 2037,606000 мс</title></circle>
-  <circle cx="875" cy="148.9" r="4.5" fill="#a34113"><title>Прямой выбор: 20000 элементов, 4753,152000 мс</title></circle>
-  <polyline points="110,460.45 442.46,321.5 542.54,275.99 674.84,218.89 774.92,174.78 875,152.39" fill="none" stroke="#175c9e" stroke-width="2.5"/>
-  <circle cx="110" cy="460.45" r="4.5" fill="#175c9e"><title>Хоар: 100 элементов, 0,293000 мс</title></circle>
-  <circle cx="442.46" cy="321.5" r="4.5" fill="#175c9e"><title>Хоар: 1000 элементов, 22,108000 мс</title></circle>
-  <circle cx="542.54" cy="275.99" r="4.5" fill="#175c9e"><title>Хоар: 2000 элементов, 91,108000 мс</title></circle>
-  <circle cx="674.84" cy="218.89" r="4.5" fill="#175c9e"><title>Хоар: 5000 элементов, 538,614000 мс</title></circle>
-  <circle cx="774.92" cy="174.78" r="4.5" fill="#175c9e"><title>Хоар: 10000 элементов, 2124,378000 мс</title></circle>
-  <circle cx="875" cy="152.39" r="4.5" fill="#175c9e"><title>Хоар: 20000 элементов, 4264,327000 мс</title></circle>
-    <text x="495" y="556" text-anchor="middle" font-size="16">Количество чисел</text>
-    <text transform="translate(35 310) rotate(-90)" text-anchor="middle" font-size="16">Время процессора, мс</text>
+  <desc id="description">Линейный график времени двух сортировок. На горизонтальной оси отмечены все шесть размеров очереди. Точные результаты приведены под графиком.</desc>
+  <style>
+    text { font-family: DejaVu Sans, sans-serif; fill: #17283b; }
+    .note { font-size: 15px; fill: #475569; }
+    .label { font-size: 16px; }
+    .selection { fill: #235fa3; }
+    .hoare { fill: #ab511a; }
+  </style>
+  <rect width="1380" height="606" fill="white"/>
+  <text x="44" y="52" font-size="31" font-weight="bold">Время сортировки очереди</text>
+  <text class="note" x="44" y="81">Одинаковый исходный ряд для обеих сортировок · один замер на размер</text>
+  <text class="label" x="44" y="120" font-weight="bold">Время процессора, мс</text>
+  <line x1="699" y1="114" x2="722" y2="114" stroke="#235fa3" stroke-width="2.5"/>
+  <circle class="selection" cx="711" cy="114" r="4.5"/>
+  <text class="label" x="730" y="120">Прямой выбор</text>
+  <line x1="873" y1="114" x2="897" y2="114" stroke="#ab511a" stroke-width="2.5" stroke-dasharray="7 4"/>
+  <circle class="hoare" cx="885" cy="114" r="2.7"/>
+  <text class="label" x="905" y="120">Хоар</text>
+  <line x1="155" y1="425.00" x2="1320" y2="425.00" stroke="#64748b"/>
+  <text class="note" x="144" y="430.00" text-anchor="end">0</text>
+  <line x1="155" y1="369.00" x2="1320" y2="369.00" stroke="#dce4ec"/>
+  <text class="note" x="144" y="374.00" text-anchor="end">1 000</text>
+  <line x1="155" y1="313.00" x2="1320" y2="313.00" stroke="#dce4ec"/>
+  <text class="note" x="144" y="318.00" text-anchor="end">2 000</text>
+  <line x1="155" y1="257.00" x2="1320" y2="257.00" stroke="#dce4ec"/>
+  <text class="note" x="144" y="262.00" text-anchor="end">3 000</text>
+  <line x1="155" y1="201.00" x2="1320" y2="201.00" stroke="#dce4ec"/>
+  <text class="note" x="144" y="206.00" text-anchor="end">4 000</text>
+  <line x1="155" y1="145.00" x2="1320" y2="145.00" stroke="#dce4ec"/>
+  <text class="note" x="144" y="150.00" text-anchor="end">5 000</text>
+  <line x1="155.00" y1="145" x2="155.00" y2="425" stroke="#64748b"/>
+  <line x1="446.25" y1="145" x2="446.25" y2="425" stroke="#dce4ec"/>
+  <line x1="737.50" y1="145" x2="737.50" y2="425" stroke="#dce4ec"/>
+  <line x1="1028.75" y1="145" x2="1028.75" y2="425" stroke="#dce4ec"/>
+  <line x1="1320.00" y1="145" x2="1320.00" y2="425" stroke="#dce4ec"/>
+  <g>
+    <polyline points="160.82,424.9913 213.25,424.4674 271.50,422.7979 446.25,410.8402 737.50,366.1141 1320.00,185.7216" fill="none" stroke="#235fa3" stroke-width="2.5"/>
+    <circle cx="160.82" cy="424.9913" r="4.5" class="selection"><title>Прямой выбор, 100 чисел: 0,156 мс</title></circle>
+    <circle cx="213.25" cy="424.4674" r="4.5" class="selection"><title>Прямой выбор, 1 000 чисел: 9,510 мс</title></circle>
+    <circle cx="271.50" cy="422.7979" r="4.5" class="selection"><title>Прямой выбор, 2 000 чисел: 39,323 мс</title></circle>
+    <circle cx="446.25" cy="410.8402" r="4.5" class="selection"><title>Прямой выбор, 5 000 чисел: 252,854 мс</title></circle>
+    <circle cx="737.50" cy="366.1141" r="4.5" class="selection"><title>Прямой выбор, 10 000 чисел: 1 051,534 мс</title></circle>
+    <circle cx="1320.00" cy="185.7216" r="4.5" class="selection"><title>Прямой выбор, 20 000 чисел: 4 272,829 мс</title></circle>
   </g>
+  <g>
+    <polyline points="160.82,424.9887 213.25,424.3824 271.50,422.5129 446.25,409.5671 737.50,362.7009 1320.00,176.4480" fill="none" stroke="#ab511a" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <circle cx="160.82" cy="424.9887" r="2.7" class="hoare"><title>Хоар, 100 чисел: 0,201 мс</title></circle>
+    <circle cx="213.25" cy="424.3824" r="2.7" class="hoare"><title>Хоар, 1 000 чисел: 11,028 мс</title></circle>
+    <circle cx="271.50" cy="422.5129" r="2.7" class="hoare"><title>Хоар, 2 000 чисел: 44,413 мс</title></circle>
+    <circle cx="446.25" cy="409.5671" r="2.7" class="hoare"><title>Хоар, 5 000 чисел: 275,587 мс</title></circle>
+    <circle cx="737.50" cy="362.7009" r="2.7" class="hoare"><title>Хоар, 10 000 чисел: 1 112,484 мс</title></circle>
+    <circle cx="1320.00" cy="176.4480" r="2.7" class="hoare"><title>Хоар, 20 000 чисел: 4 438,429 мс</title></circle>
+  </g>
+  <line x1="160.82" y1="425" x2="160.82" y2="432" stroke="#64748b"/>
+  <text class="note" x="160.82" y="448" text-anchor="middle">100</text>
+  <line x1="213.25" y1="425" x2="213.25" y2="432" stroke="#64748b"/>
+  <text class="note" x="213.25" y="448" text-anchor="middle">1 000</text>
+  <line x1="271.50" y1="425" x2="271.50" y2="432" stroke="#64748b"/>
+  <text class="note" x="271.50" y="448" text-anchor="middle">2 000</text>
+  <line x1="446.25" y1="425" x2="446.25" y2="432" stroke="#64748b"/>
+  <text class="note" x="446.25" y="448" text-anchor="middle">5 000</text>
+  <line x1="737.50" y1="425" x2="737.50" y2="432" stroke="#64748b"/>
+  <text class="note" x="737.50" y="448" text-anchor="middle">10 000</text>
+  <line x1="1320.00" y1="425" x2="1320.00" y2="432" stroke="#64748b"/>
+  <text class="note" x="1320.00" y="448" text-anchor="middle">20 000</text>
+  <text class="label" x="737.5" y="477" text-anchor="middle">Количество чисел в очереди</text>
+  <g text-anchor="middle">
+    <text class="label" x="223" y="514" font-weight="bold">100</text>
+    <text class="label selection" x="223" y="550">0,156</text>
+    <text class="label hoare" x="223" y="578">0,201</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="406" y="514" font-weight="bold">1 000</text>
+    <text class="label selection" x="406" y="550">9,510</text>
+    <text class="label hoare" x="406" y="578">11,028</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="589" y="514" font-weight="bold">2 000</text>
+    <text class="label selection" x="589" y="550">39,323</text>
+    <text class="label hoare" x="589" y="578">44,413</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="772" y="514" font-weight="bold">5 000</text>
+    <text class="label selection" x="772" y="550">252,854</text>
+    <text class="label hoare" x="772" y="578">275,587</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="955" y="514" font-weight="bold">10 000</text>
+    <text class="label selection" x="955" y="550">1 051,534</text>
+    <text class="label hoare" x="955" y="578">1 112,484</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="1138" y="514" font-weight="bold">20 000</text>
+    <text class="label selection" x="1138" y="550">4 272,829</text>
+    <text class="label hoare" x="1138" y="578">4 438,429</text>
+  </g>
+  <text class="note" x="44" y="514">Чисел в очереди</text>
+  <line x1="44" y1="527" x2="1218" y2="527" stroke="#dce4ec"/>
+  <text class="note" x="44" y="550">Выбор, мс</text>
+  <text class="note" x="44" y="578">Хоар, мс</text>
 </svg>

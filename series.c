@@ -79,7 +79,6 @@ int read_series(FILE *input, Queue *queue) {
     }
 
     while (ch != '\n' && ch != EOF) {
-        // Оставляем место для завершающего нулевого символа.
         if (length == capacity - 1) {
             if (capacity > UINT_MAX / 2) {
                 free(line);

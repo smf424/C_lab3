@@ -7,7 +7,6 @@
 int selection_pass(Queue *queue, Queue *buffer, Queue *sorted, int minimum) {
     int value;
     while (queue_pop(queue, &value) == 0) {
-        // Меньшее число оставляем кандидатом, второе кладём в буфер.
         if (value < minimum) {
             int previous_minimum = minimum;
             minimum = value;
@@ -43,7 +42,6 @@ int selection_sort(Queue *queue) {
 }
 
 int read_middle_value(Queue *queue, unsigned int count, int *pivot) {
-    // После полного оборота все числа снова стоят на исходных местах.
     for (unsigned int i = 0; i < count; i++) {
         int value;
         if (queue_pop(queue, &value) != 0 || queue_push(queue, value) != 0) {
@@ -70,7 +68,6 @@ int hoare_partition(Queue *queue, unsigned int count, unsigned int *border) {
         int left_value = 0;
         int right_value = 0;
 
-        // Первый оборот: ищем первую остановку слева и последнюю справа.
         for (unsigned int i = 0; i < count; i++) {
             int value;
             if (queue_pop(queue, &value) != 0 || queue_push(queue, value) != 0) {
@@ -93,7 +90,6 @@ int hoare_partition(Queue *queue, unsigned int count, unsigned int *border) {
             return 0;
         }
 
-        // Второй оборот: возвращаем найденные числа на позиции друг друга.
         for (unsigned int i = 0; i < count; i++) {
             int value;
             if (queue_pop(queue, &value) != 0) {
@@ -134,7 +130,6 @@ int hoare_sort_counted(Queue *queue, unsigned int count) {
         }
     }
 
-    // Исходная очередь опустеет. Вернём в неё левую часть, затем правую.
     int failed = move_series(queue, &right) != SERIES_OK
               || hoare_sort_counted(&left, left_count) != 0
               || hoare_sort_counted(&right, count - left_count) != 0
